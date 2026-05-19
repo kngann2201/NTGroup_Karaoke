@@ -1,0 +1,49 @@
+<link href="{{url_for('static', filename='customer/css/trangchu.css')}}" rel="stylesheet">
+
+{%extends 'layout/base.html'%}
+
+{%block title%}Trang chủ{%endblock%}
+
+{%block sidebar%}
+{%include 'customer/sidebar.html'%}
+{%endblock%}
+
+{%block content%}
+<div class="content-wrapper g-0">
+    <div class="bg-dark text-white text-center py-4">
+        <div class="container py-5 header">
+            <h1 class="display-6 fw-bold">Trải Nghiệm Âm Thanh Đỉnh Cao</h1>
+            <p class="lead">Hệ thống phòng hát hiện đại, sang trọng bậc nhất.</p>
+            <a href="/dat-phong-truoc" class="btn btn-warning">Đặt Phòng Ngay</a>
+        </div>
+    </div>
+    <div class="container-fluid p-4 content">
+        <h2 class="text-center mb-4">Các Loại Phòng Hát</h2>
+        <div class="row g-5 p-3 room">
+            {% for l in loai_phong %}
+            <div class="col-md-6 col-12">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{l.anh_loai_phong}}" class="card-img-top" alt="{{l.ten_loai_phong}}"
+                         style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title text-uppercase fw-bold">{{l.ten_loai_phong}} Sức chứa : {{l.suc_chua}} người</h5>
+                        <div class="d-flex flex-column justify-content-between align-items-center">
+                        {% if l.gia %}
+                            {% for g in l.gia %}
+                            <span class="small text-secondary">{{g.gio_bat_dau.strftime('%H:%M')}} - {{g.gio_ket_thuc.strftime('%H:%M')}}:</span>
+                            <span class="text-danger fw-bold">
+                                {{ "{:,.0f}".format(g.gia_phong) }} đồng/h
+                            </span>
+                            {% endfor %}
+                        {% else %}
+                            <span class="text-muted italic small">Liên hệ 0987654321 để báo giá</span>
+                        {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{%endblock%}

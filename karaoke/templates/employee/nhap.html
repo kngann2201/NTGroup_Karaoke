@@ -1,0 +1,106 @@
+<link href="{{url_for('static', filename='customer/css/sidebar.css')}}" rel="stylesheet">
+
+{%block sidebar%}
+<div class="sidebar">
+    {%if current_user.is_authenticated%}
+    <div class="profile">
+        <img src={{current_user.hinh_dai_dien}}
+             alt="Hình đại diện"/>
+        <h2>{{current_user.ten_nguoi_dung}}</h2>
+        <div class="role">{{current_user.vai_tro.label}}</div>
+    </div>
+    {%endif%}
+
+    <div class="menu">
+        <div class="menu-item {%if request.path == '/'%} active {%endif%}">
+            <a href="/nhan-vien">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-5H9v5a2 2 0 0 1-2 2H3z"></path>
+                </svg>
+                Trang chủ
+            </a>
+        </div>
+
+        {%if not current_user.is_authenticated%}
+        <div class="menu-item {%if request.path == '/dang-nhap'%} active {%endif%}">
+            <a href="/dang-nhap?role=EMPLOYEE">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+                </svg>
+                Đăng nhập
+            </a>
+        </div>
+        {%endif%}
+
+        {%if current_user.is_authenticated%}
+        <div class="menu-item {%if request.path == '/dat-phong'%} active {%endif%}">
+            <a href="/nhan-vien/dat-phong">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                Đặt phòng
+            </a>
+        </div>
+
+        <div class="menu-item {%if request.path == '/nhan-vien/cap-nhat-phieu-dp'%} active {%endif%}">
+            <a href="/nhan-vien/cap-nhat-phieu-dp">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#444" fill="none"/>
+                    <polyline points="14 2 14 8 20 8" stroke="#444" fill="none"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="#444"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="#444"/>
+                    <line x1="10" y1="9" x2="8" y2="9" stroke="#444"/>
+                </svg>
+                Cập nhật phiếu đặt phòng
+            </a>
+        </div>
+
+        <div class="menu-item {%if request.path == '/thanh-toan'%} active {%endif%}">
+            <a href="/nhan-vien/thanh-toan">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                    <circle cx="18" cy="12" r="1.5"></circle>
+                </svg>
+                Thanh toán
+            </a>
+        </div>
+
+        <div class="menu-item {%if request.path == '/ls-dat-phong'%} active {%endif%}">
+            <a href="/nhan-vien//ls-dat-phong">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="10" stroke="#555" fill="none"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Tra cứu đặt phòng
+            </a>
+        </div>
+
+        <div class="menu-item {%if request.path == '/tai-khoan'%} active {%endif%}">
+            <a href="/nhan-vien/tai-khoan">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                    <circle cx="12" cy="7" r="4" stroke="#555" fill="none"></circle>
+                    <path d="M5.5 21a6.5 6.5 0 0 1 13 0"></path>
+                </svg>
+                Tài khoản
+            </a>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <a href="dang-xuat">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Đăng xuất
+        </a>
+    </div>
+    {%endif%}
+
+</div>
+{%endblock%}

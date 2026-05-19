@@ -1,0 +1,81 @@
+<link href="{{url_for('static', filename='customer/css/sidebar.css')}}" rel="stylesheet">
+
+{%block sidebar%}
+
+<button class="btn btn-primary d-md-none position-fixed sb-btn"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" style="z-index: 2000;">
+    <i class="fa fa-bars"></i>
+</button>
+
+<div class="offcanvas offcanvas-start sidebar" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-body d-flex flex-column p-0">
+
+        <div class="profile text-center p-4">
+            <img src="{{current_user.hinh_dai_dien}}" alt="Avatar" class="rounded-circle mb-2"
+                 style="width: 80px; height: 80px; object-fit: cover;"/>
+            <h5 class="mb-0">{{current_user.ten_nguoi_dung}}</h5>
+            <small class="text-muted">{{current_user.vai_tro.label}}</small>
+        </div>
+
+        <div class="menu flex-grow-1 px-3">
+            <div class="menu-item {%if request.path == '/nhan-vien/dat-phong'%} active {%endif%}">
+                <a href="/nhan-vien">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    Đặt phòng
+                </a>
+            </div>
+
+<!--            <div class="menu-item {%if request.path == '/nhan-vien/thanh-toan'%} active {%endif%}">-->
+<!--                <a href="/nhan-vien/thanh-toan">-->
+<!--                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"-->
+<!--                         stroke-linejoin="round">-->
+<!--                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>-->
+<!--                        <circle cx="18" cy="12" r="1.5"></circle>-->
+<!--                    </svg>-->
+<!--                    Thanh toán-->
+<!--                </a>-->
+<!--            </div>-->
+
+            <div class="menu-item {%if request.path == '/nhan-vien/tra-cuu-dp'%} active {%endif%}">
+                <a href="/nhan-vien/tra-cuu-dp">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="10" stroke="#555" fill="none"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Tra cứu đặt phòng
+                </a>
+            </div>
+
+            <div class="menu-item {%if request.path == '/nhan-vien/tai-khoan'%} active {%endif%}">
+                <a href="/nhan-vien/tai-khoan">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                        <circle cx="12" cy="7" r="4" stroke="#555" fill="none"></circle>
+                        <path d="M5.5 21a6.5 6.5 0 0 1 13 0"></path>
+                    </svg>
+                    Tài khoản
+                </a>
+            </div>
+
+            <div class="menu-item">
+                <a href="/dang-xuat" class="d-flex align-items-center p-2">
+                    <svg class="me-3" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none"
+                         stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Đăng xuất
+                </a>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+{%endblock%}

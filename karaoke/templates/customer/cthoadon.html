@@ -1,0 +1,104 @@
+<script src="{{url_for('static', filename='customer/js/phong.js')}}"></script>
+<link href="{{url_for('static', filename='customer/css/trangchu.css')}}" rel="stylesheet">
+
+{%extends 'layout/base.html'%}
+
+{%block title%}Lịch sử đặt phòng{%endblock%}
+
+{%block sidebar%}
+{%include 'customer/sidebar.html'%}
+{%endblock%}
+
+{%block content%}
+<div class="content-wrapper g-0 violet">
+    <div class="row justify-content-center mt-5 mb-5" style="width: 100% !important;">
+        <div class="col-md-10 col-12">
+            <h4 class="text-center">Thông tin phiếu đặt phòng</h4>
+            <table class="table" >
+                <tr>
+                    <th>Họ tên khách</th>
+                    <th>Ngày</th>
+                    <th>Khung giờ</th>
+                    <th>Phòng đã đặt</th>
+                    <th>Số lượng người</th>
+                    <th>Tiền hát</th>
+                </tr>
+                <tr>
+                    <td>{{phieu.ten_khach}}</td>
+                    <td>{{phieu.gio_bat_dau.strftime('%d/%m/%Y')}}</td>
+                    <td>{{phieu.gio_bat_dau.strftime('%H:%M')}} - {{phieu.gio_ket_thuc.strftime('%H:%M') if phieu.gio_ket_thuc}}</td>
+                    <td>{{phieu.phong.ten_phong}}</td>
+                    <td>{{phieu.so_luong}}</td>
+                    <td>{{"{:,.0f}".format(phieu.tien_tam_tinh)}}
+                        {%if phieu.dat_truoc == False%} <span class="status-badge m-2 fs-8">Tạm tính</span>
+                        {%else%}
+                            <span class="status-badge m-2 fs-8">Đã cọc</span>
+                        {%endif%}
+                    </td>
+                </tr>
+            </table>
+            {%if ds_dich_vu_sd%}
+            <h4 class="text-center">Danh sách dịch vụ đã gọi</h4>
+            <table class="table">
+                <tr>
+                    <th>STT</th>
+                    <th>Tên dịch vụ</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá (đồng)</th>
+                    <th>Tiền dịch vụ (đồng)</th>
+                </tr>
+                {%for item in ds_dich_vu_sd%}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{item.ten_dv}}</td>
+                    <td>{{item.so_luong}}</td>
+                    <td>{{"{:,.0f}".format(item.don_gia)}}</td>
+                    <td>{{"{:,.0f}".format(item.tien_dich_vu)}} </td>
+                </tr>
+                {%endfor%}
+            </table>
+            {%endif%}
+            <h4 class="text-center">Tổng hoá đơn</h4>
+                <table class="table">
+                <tr>
+                    <th>Họ tên khách</th>
+                    <th>Tiền phòng</th>
+                    <th>Tiền dịch vụ</th>
+                    <th>VAT (10%)</th>
+                    <th>Tổng thanh toán</th>
+
+                </tr>
+                <tr>
+                    <td>{{phieu.ten_khach}}</td>
+                    {%if phieu.dat_truoc == True%}
+                    <td>{{"{:,.0f}".format(phieu.tien_tam_tinh/1.1)}}</td>
+                    {%else%}
+                    <td>{{"{:,.0f}".format(phieu.tien_tam_tinh)}}</td>
+                    {%endif%}
+                    <td>{{"{:,.0f}".format(tien_dich_vu)}} đồng</td>
+                    {%if phieu.dat_truoc == True%}
+                    <td>{{"{:,.0f}".format((tien_dich_vu + phieu.tien_tam_tinh/1.1) *0.1)}} đồng</td>
+                    <td>{{ "{:,.0f}".format((phieu.tien_tam_tinh/1.1 + tien_dich_vu) * 1.1) }} đồng</td>
+                    {%else%}
+                    <td>{{"{:,.0f}".format((tien_dich_vu+phieu.tien_tam_tinh)*0.1)}} đồng</td>
+                    <td>{{ "{:,.0f}".format((phieu.tien_tam_tinh + tien_dich_vu) * 1.1) }} đồng</td>
+                    {%endif%}
+                </tr>
+            </table>
+            <h6>Trạng thái hoá đơn :
+                {%if hoa_don.da_thanh_toan == True%}
+                <span class="status-badge">Đã thanh toán</span>
+                {%else%}
+                <span class="status-badge">Chưa thanh toán</span> - Vui lòng đến quầy để thực hiện thanh toán nhé!
+                {%endif%}
+            </h6>
+            {%if hoa_don and hoa_don.da_thanh_toan == True%}
+                <h6>Phương thức thanh toán : <span>{{hoa_don.pttt}}</span></h6>
+                <h6>Tiền khách đưa :<span>{{hoa_don.tien_khach_dua}} đồng</span></h6>
+                <h6>Tiền thừa : <span>{{hoa_don.tien_khach_dua - hoa_don.tong_tien}} đồng</span></h6>
+                <h6>Nhân viên thanh toán: <span> {{hoa_don.nhan_vien.nguoi_dung.ten_nguoi_dung}}</span></h6>
+            {%endif%}
+        </div>
+    </div>
+</div>
+{%endblock%}

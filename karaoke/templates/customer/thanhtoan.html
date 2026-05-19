@@ -1,0 +1,9 @@
+<form id="payForm" action="{{ url_for('pay.tao_thanh_toan') }}" method="post">
+    <input type="hidden">
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('payForm').submit();
+    });
+</script>

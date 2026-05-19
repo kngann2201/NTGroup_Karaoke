@@ -1,0 +1,46 @@
+<link href="{{url_for('static', filename='customer/css/trangchu.css')}}" rel="stylesheet">
+<script src="{{url_for('static', filename='customer/js/phong.js')}}"></script>
+
+{%extends 'layout/base.html'%}
+
+{%block title%}Lịch sử đặt phòng{%endblock%}
+
+{%block sidebar%}
+{%include 'customer/sidebar.html'%}
+{%endblock%}
+
+{%block content%}
+<div class="content-wrapper g-0 violet">
+    <div class="container-fluid p-4 content">
+        <h2 class="text-center mb-4">Danh sách phiếu đặt phòng chưa sử dụng</h2>
+        <div class="row g-5 p-3 room">
+            <table class="table" >
+                <tr>
+                    <th>Thời gian bắt đầu</th>
+                    <th>Thời lượng hát</th>
+                    <th>Phòng đã đặt</th>
+                    <th>Tình trạng phiếu đặt</th>
+                    <th></th>
+                </tr>
+            {%if ds_phieu%}
+                {% for p in ds_phieu %}
+                <tr id="phieu_dat{{p.ma_phieu_dp}}">
+                    <td>{{p.gio_bat_dau.strftime('%H:%M %d/%m/%Y')}}</td>
+                    <td>{{p.thoi_luong_hat}}</td>
+                    <td>{{p.ten_phong}}</td>
+                    <td>{{p.tinh_trang_dp.label}}</td>
+                    <td><button class="btn btn-danger" onclick="huy_phieu({{p.ma_phieu_dp}})">Huỷ đặt</button></td>
+                </tr>
+                {% endfor %}
+            {%else%}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">
+                        Chưa có phiếu đặt phòng chưa sử dụng nào!
+                    </td>
+                </tr>
+            {%endif%}
+            </table>
+        </div>
+    </div>
+</div>
+{%endblock%}

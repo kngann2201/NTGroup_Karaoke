@@ -1,0 +1,124 @@
+.row.violet {
+    padding: 2rem !important;
+    width: 100%;
+}
+.header, form.flex {
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+select , form {
+    height: 40px;
+    background-color: white;
+    border-color: transparent;
+    border-radius: 10px;
+    padding: 7px;
+    margin: 0;
+    box-sizing: border-box;
+}
+.loai-dv-form {
+    padding: 0;
+    margin: 0;
+}
+form.tim {
+    width: 70%;
+    margin-bottom: 0;
+}
+input {
+    width: 90%;
+    border-color: transparent;
+}
+button {
+    background-color: #233886 !important;
+    height: 30px;
+    width: 50px;
+    color: white;
+    border-radius: 7px !important;
+    cursor: pointer;
+    appearance: none;
+}
+.used-room {
+    height: 38px;
+}
+.content {
+    margin: 1rem auto !important;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding-bottom: 10rem;
+}
+.content::-webkit-scrollbar {
+    display: none;
+}
+.card {
+    text-decoration: none;
+    border-radius: 10px !important;
+    box-shadow: 5px 10px 15px rgba(163, 156, 225, 0.5);
+    cursor: pointer;
+    position: relative;
+}
+.card-img-top {
+    width: 10px;
+    height: 90px;
+    padding: 5px;
+    border-radius: 50% !important;
+    object-fit: contain;
+}
+.card-body {
+    padding: 5px !important;
+}
+.card-title {
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+.card-text, p {
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap
+}
+.card-text > p {
+    margin: 0;
+}
+.qty {
+    position: absolute;
+    float: right;
+    top: 0;
+    right: 10px;
+    z-index: 10;
+}
+.btn-delete, .btn-close {
+    background-color: white !important;
+}
+.d-flex button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem !important;
+}
+.text-muted {
+    font-size: 15px;
+}
+
+@media (max-width: 767.98px) {
+    .header {
+        margin-left: 1.2rem;
+        flex-direction: column;
+    }
+    form {
+        width: 80% !important;
+        margin: 0;
+    }
+    .loai-dv-form {
+        margin: 0 !important;
+    }
+    select {
+        width: 100%;
+    }
+}
+

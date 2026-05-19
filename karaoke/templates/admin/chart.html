@@ -1,0 +1,129 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<h3 class="text-info text-center mt-5">THỐNG KÊ DỮ LIỆU</h3>
+
+{% if current_user.is_authenticated %}
+<div class="container-fluid mt-5">
+    <div class="row d-flex justify-content-center">
+        <div class="col-md-10 col-12">
+            <div class="card">
+                <div class="card-header bg-transparent">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4 class="text-dark mb-0">Thống kê doanh thu</h4>
+                            <form class="mt-3">
+                                <label style="margin-right: 1rem;">Loại phòng </label>
+                                <select id="select-loai-phong-dt" style="width: 150px; padding: 5px;" onchange="locDT()">
+                                    <option value="">Tất cả</option>
+                                    {%for l in lp%}
+                                        <option value="{{l.ma_loai_phong}}">{{l.ten_loai_phong}}</option>
+                                    {%endfor%}
+                                </select>
+                            </form>
+                        </div>
+                        <div class="col">
+                            <div class="nav nav-pills justify-content-end" style="gap: 10px;">
+                                <button class="btn btn-sm btn-info active" id="btn-ngay-dt">Ngày</button>
+                                <button class="btn btn-sm btn-info" id="btn-thang-dt">Tháng</button>
+                                <button class="btn btn-sm btn-info" id="btn-thoi-gian-dt">Tuỳ chỉnh</button>
+                            </div>
+                            <div id="chon-tg-container" style="margin-top: 10px; gap: 10px; display: flex" class="justify-content-end">
+                                <input type="date" id="chon-tg" class="form-control-sm"
+                                       value="{{today.strftime('%Y-%m-%d')}}"/>
+                                <button class="btn btn-primary btn-sm" onclick="locDT()">Lọc dữ liệu</button>
+                            </div>
+                            <div id="form-tuy-chinh" style="display:none; margin-top:10px;">
+                                <form class="d-flex justìfy-content-end align-items-center" style="gap: 15px;">
+                                    <div class="form-group d-flex align-items-center" style="margin: 0; gap: 7px;">
+                                        <label style="margin-top: 7px;">Từ</label>
+                                        <input type="date" name="from_date" class="form-control" id="from-date"/>
+                                    </div>
+                                    <div class="form-group d-flex align-items-center" style="margin: 0; gap: 7px;">
+                                        <label style="margin-top: 7px;">Đến</label>
+                                        <input type="date" name="to_date" class="form-control" id="to-date"/>
+                                    </div>
+                                    <div>
+                                        <input type="submit" value="Lọc dữ liệu" class="btn btn-primary btn-sm" onclick="locTC(event)"/>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart">
+                        <canvas id="chart-doanh-thu" class="chart-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row d-flex justify-content-center mt-5">
+        <div class="col-md-10 col-12">
+            <div class="card shadow">
+                <div class="card-header bg-transparent">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4 class="mb-0">Xu hướng sử dụng các phòng</h4>
+                            <form class="mt-3">
+                                <label style="margin-right: 1rem;">Loại phòng </label>
+                                <select id="select-loai-phong-xh" style="width: 150px; padding: 5px;">
+                                    <option value="">Tất cả</option>
+                                    {%for l in lp%}
+                                        <option value="{{l.ma_loai_phong}}" onchange="locXH()">{{l.ten_loai_phong}}</option>
+                                    {%endfor%}
+                                </select>
+                            </form>
+                        </div>
+                        <div class="col">
+                            <div class="nav nav-pills justify-content-end" style="gap: 10px;">
+                                <button class="btn btn-sm btn-info active" id="btn-ngay-xh">Ngày</button>
+                                <button class="btn btn-sm btn-info" id="btn-thang-xh">Tháng</button>
+                                <button class="btn btn-sm btn-info" id="btn-thoi-gian-xh">Tuỳ chỉnh</button>
+                            </div>
+                            <div id="chon-tg-container-xh" style="margin-top: 10px; gap: 10px; display: flex" class="justify-content-end">
+                                <input type="date" id="chon-tg-xh" class="form-control-sm"
+                                       value="{{today.strftime('%Y-%m-%d')}}"/>
+                                <button class="btn btn-primary btn-sm" onclick="locXH()">Lọc dữ liệu</button>
+                            </div>
+                            <div id="form-tuy-chinh-xh" style="display:none; margin-top:10px;">
+                                <form class="d-flex justìfy-content-end align-items-center" style="gap: 15px;">
+                                    <div class="form-group d-flex align-items-center" style="margin: 0; gap: 7px;">
+                                        <label style="margin-top: 7px;">Từ</label>
+                                        <input type="date" name="from_date" class="form-control" id="from-date-xh"/>
+                                    </div>
+                                    <div class="form-group d-flex align-items-center" style="margin: 0; gap: 7px;">
+                                        <label style="margin-top: 7px;">Đến</label>
+                                        <input type="date" name="to_date" class="form-control" id="to-date-xh"/>
+                                    </div>
+                                    <div>
+                                        <input type="submit" value="Lọc dữ liệu" class="btn btn-primary btn-sm" onclick="locXHTC(event)"/>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart">
+                        <canvas id="chart-xu-huong" class="chart-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{url_for('static', filename='admin/stats.js')}}"></script>
+
+{% else %}
+    {% if err_msg %}
+    <div class="alert alert-danger">{{err_msg}}</div>
+    {% endif %}
+    <div class="text-center mt-5">
+        <p>Vui lòng đăng nhập với quyền Admin để xem thống kê.</p>
+    </div>
+{% endif %}
+{% endblock %}

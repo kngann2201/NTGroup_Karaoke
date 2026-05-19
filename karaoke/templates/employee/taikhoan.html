@@ -1,0 +1,77 @@
+<link href="{{url_for('static', filename='customer/css/taikhoan.css')}}" rel="stylesheet">
+
+
+{%extends 'layout/base.html'%}
+
+{%block title%}Tài khoản{%endblock%}
+
+{%block sidebar%}
+{%include 'employee/sidebar.html'%}
+{%endblock%}
+
+{%block content%}
+<div class="row violet flex">
+    <div class="content">
+        <form method="POST" action="/nhan-vien/tai-khoan" enctype="multipart/form-data">
+            <div class="content-grid">
+                <div class="card account-info">
+                    <h3>Thông tin tài khoản</h3>
+                    <div class="avatar-upload-area">
+                        <img src="{{current_user.hinh_dai_dien}}"
+                             alt="Hình đại diện" class="profile-avatar-large">
+                        <label>Đổi ảnh đại diện</label>
+                        <input type="file" class="form-control btn-update-avatar" name="anh_dai_dien">
+                    </div>
+                    <div class="form-group">
+                        <label>Họ tên</label>
+                        <input type="text" value="{{current_user.ten_nguoi_dung}}" name="ten_nguoi_dung">
+                    </div>
+                    <div class="form-group">
+                        <label>Tài khoản</label>
+                        <input type="text" class="readonly" readonly value="{{current_user.ten_tk}}">
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu mới</label>
+                        <input type="password" name="mat_khau">
+                    </div>
+                     <div class="form-group">
+                        <label>Nhập lại mật khẩu mới</label>
+                        <input type="password" name="xac_nhan_mk">
+                    </div>
+                    <div class="info-status-row">
+                        <div class="status-badge status-active">Trạng thái: Hoạt động</div>
+                        <div class="status-badge status-active">Nhân viên {{nv.vi_tri}}</div>
+                    </div>
+                </div>
+                <div class="card contact-info">
+                    <h3>Thông tin cá nhân</h3>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="tel" value="{{current_user.sdt}}" name="sdt" >
+                    </div>
+                    <div class="form-group">
+                        <label>Giới tính</label>
+                        <select name="gioi_tinh">
+                            {%for g in gt%}
+                            <option {%if current_user.gioi_tinh.name == g.name%} selected {%endif%} value={{g.name}} >{{g.label}}</option>
+                            {%endfor%}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ngày sinh </label>
+                        <input type="date" value="{{current_user.ngay_sinh.strftime('%Y-%m-%d') if current_user.ngay_sinh else ''}}" name="ngay_sinh">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                {% if err_msg%}
+                <div class="alert alert-danger">{{err_msg}}</div>
+                {% endif %}
+                <button class="btn-primary" type="submit">Lưu thay đổi</button>
+            </div>
+        </form>
+    </div>
+</div>
+{%endblock%}

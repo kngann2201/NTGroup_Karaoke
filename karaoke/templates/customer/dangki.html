@@ -1,0 +1,78 @@
+<link href="{{url_for('static', filename='customer/css/dangnhap.css')}}" rel="stylesheet">
+
+
+{%extends 'layout/base.html'%}
+
+{%block title%}Đăng kí{%endblock%}
+
+{%block sidebar%}
+{%endblock%}
+
+{%block content%}
+<div class="content flex">
+    <div class="left">
+
+    </div>
+
+    <div class="right flex">
+        <h3 class="text-info mt-3 mb-3">Trang đăng kí</h3>
+        {% if err_msg%}
+        <div class="alert alert-danger">{{err_msg}}</div>
+        {% endif %}
+
+        <form method="post" action="/dang-ki" enctype="multipart/form-data">
+            <div class="form-floating mt-3 mb-3">
+                <input type="text" class="form-control" id="name" placeholder="Nhập họ tên" name="name" required>
+                <label for="name">Họ tên</label>
+            </div>
+
+            <div class="form-floating mb-3 mt-3">
+                <input type="text" class="form-control" id="username" placeholder="Nhập tài khoản" name="username" required>
+                <label for="username">Số điện thoại</label>
+            </div>
+
+            <div class="form-floating mt-3 mb-3">
+                <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu" name="password" required>
+                <label for="password">Mật khẩu</label>
+            </div>
+
+            <div class="form-floating mt-3 mb-3">
+                <input type="password" class="form-control" id="confirm" placeholder="Nhập lại mật khẩu" name="confirm" required>
+                <label for="confirm">Nhập lại mật khẩu</label>
+            </div>
+
+            <div class="form-group mt-3 mb-3 avatar">
+                <label for="avatar">Hình đại diện</label>
+                <input type="file" class="form-control" id="avatar" placeholder="Tải lên hình đại diện" name="avatar">
+            </div>
+
+            <div class="form-group gt" style="padding: 1rem;">
+                <span>
+                    <label>Giới tính:</label>
+                </span>
+                <span>
+                {% for g in gioitinh %}
+                    <label class="form-check-label">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="gender"
+                               value="{{g.name}}"
+                               {%if g.value == selected_gender%} checked {%endif%}>
+                        {{g.label}}
+                    </label>
+                {% endfor %}
+                </span>
+            </div>
+
+            <div class="form-group mt-3 mb-3 avatar">
+                <label for="birthday">Ngày sinh</label>
+                <input type="date" class="form-control" id="birthday" placeholder="" name="birthday">
+            </div>
+
+            <div class="form-floating mt-3 mb-3 flex">
+                <button class="btn btn-primary" type="submit">ĐĂNG KÍ</button>
+            </div>
+        </form>
+    </div>
+</div>
+{%endblock%}

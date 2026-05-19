@@ -1,0 +1,127 @@
+<link href="{{url_for('static', filename='customer/css/goidv.css')}}" rel="stylesheet">
+
+{%extends 'layout/base.html'%}
+
+{%block title%}Gọi dịch vụ{%endblock%}
+
+{%block sidebar%}
+{%include 'customer/sidebar.html'%}
+{%endblock%}
+
+{%block content%}
+<div class="row violet m-0" style="padding:0.7rem;">
+    <div class="header flex">
+        <form method="get" class="loai-dv-form">
+            {%if q%}<input type="hidden" name="q" value="{{q}}">{%endif%}
+            {%if phong_c%}<input type="hidden" name="usedroom" value="{{phong_c}}">{%endif%}
+            <select name="loai_dv" onchange="this.form.submit()">
+                <option value="">Tất cả</option>
+                {%for loai in loai_dv%}
+                <option value="{{loai.name}}" {%if loai.name== loai_dv_c%} selected {%endif%}>{{loai.label}}</option>
+                {%endfor%}
+            </select>
+        </form>
+        <form class="flex tim" method="get">
+            <i class="fa fa-search" style="color:black"></i>
+            {%if phong_c%}<input type="hidden" name="usedroom" value="{{phong_c}}">{%endif%}
+            {% if loai_dv_c %}<input type="hidden" name="loai_dv" value="{{request.args.get('loai_dv')}}">{%endif%}
+            {%if q%}
+            <input type="text" placeholder="Tìm dịch vụ...." name="q" value={{q}}>
+            {%else%}
+            <input type="text" placeholder="Tìm dịch vụ...." name="q" required>
+            {%endif%}
+            <button type="submit">Tìm</button>
+        </form>
+        <form method="get" class="loai-dv-form" style="margin-right:2rem">
+            {%if q%}<input type="hidden" name="q" value="{{q}}">{%endif%}
+            <select name="usedroom" class="used-room" onchange="this.form.submit()" required>
+                {%for p in phong_dang_sd%}
+                <option value="{{p.ma_phong}}" {%if p.ma_phong == phong_c%} selected {%endif%}>{{p.ten_phong}}</option>
+                {%endfor%}
+            </select>
+        </form>
+        <button class="btn btn-primary cart-floating-btn position-relative" onclick="updateTotal()"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartSidebar">
+            <i class="fa fa-shopping-cart"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none">
+            </span>
+        </button>
+    </div>
+    <div class="content row">
+        {%for dv in dich_vu%}
+        <div class="col-md-3 col-12" style="padding:0.5rem">
+            <a class="card" href="javascript:;" onclick="them_dv({{dv.ma_dich_vu}}, {{dv.ton_kho}})">
+                <p class="qty" style="font-weight:bold;color:lightgray;padding: 1rem 0 0 1rem;">Tồn kho:
+                    {{dv.ton_kho}}</p>
+                <img class="card-img-top" src="{{dv.anh_dich_vu}}"
+                     alt="{{dv.ten_dich_vu}}">
+                <div class="card-body">
+                    <h4 class="card-title">{{dv.ten_dich_vu}}</h4>
+                    <div class="card-text">
+                        <p style="font-weight:bold;color:lightgray; margin: 0 0.7rem 0.2rem 0;">{{dv.don_vi_tinh}}</p>
+                        <p style="font-weight:bold;color:#2100b6;">Giá: {{"{:,.0f}".format(dv.gia_niem_yet)}} đồng</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {%endfor%}
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar" aria-labelledby="cartSidebarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartSidebarLabel">Dịch vụ đã chọn</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body service-list">
+            {% if session.get('cart') %}
+                {% for item in session['cart'].values() %}
+                <div class="service-item d-flex align-items-center mb-3 border-bottom pb-2"
+                     id="cart-item-{{item.ma_dich_vu}}">
+                    <img src="{{ item.anh_dich_vu }}" class="item-image"
+                         style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+
+                    <div class="item-details flex-grow-1 ms-3">
+                        <p class="item-name mb-0" style="font-weight: bold; font-size: 14px;">{{item.ten_dich_vu}}</p>
+                        <input type="number" onchange="updateTotal()"
+                               id="product{{item.ma_dich_vu}}"
+                               class="form-control form-control-sm mt-1"
+                               style="width: 60px;" min="1" max="{{item.ton_kho}}"
+                               value="{{item.so_luong}}">
+                    </div>
+
+                    <div class="text-end">
+                        <p class="item-price mb-1" data-price="{{item.gia_niem_yet}}" style="font-size: 13px;">
+                            {{"{:,.0f}".format(item.gia_niem_yet)}}đ
+                        </p>
+                        <button class="btn text-danger btn-delete" onclick="xoa_dv({{item.ma_dich_vu}})">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                {%endfor%}
+            {%else%}
+            <div class="text-center">
+                <p class="text-muted">Chưa có dịch vụ nào trong giỏ</p>
+            </div>
+            {%endif%}
+        </div>
+
+        <div class="offcanvas-footer p-3 border-top">
+            <div class="d-flex justify-content-between mb-3">
+                <strong>Tổng cộng:</strong>
+                <strong class="total-amount text-primary" id="cart-total">0 đồng</strong>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary w-50" onclick="xoa_het()">Xoá tất cả</button>
+                <button class="btn btn-success w-50" onclick="luu_ct_dv({{phong_c}})">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{url_for('static', filename='customer/js/goidv.js')}}" crossorigin="anonymous"></script>
+
+{%endblock%}

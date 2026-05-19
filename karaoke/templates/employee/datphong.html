@@ -1,0 +1,101 @@
+<link href="{{ url_for('static', filename='employee/css/dattaiquay.css') }}" rel="stylesheet">
+<script src="{{ url_for('static', filename='employee/js/dattaiquay.js') }}"></script>
+<!--<script src="{{ url_for('static', filename='customer/js/dptruoc.js') }}"></script>-->
+<!--<script src="{{url_for('static', filename='customer/js/datphong.js')}}" crossorigin="anonymous"></script>-->
+
+{%extends 'layout/base.html'%}
+{%block title%}Đặt phòng tại quầy{%endblock%}
+
+{%block sidebar%}
+    {%include 'employee/sidebar.html' %}
+{%endblock%}
+
+{%block content%}
+<div class="row violet flex dat-phong-container m-0">
+    <div class="left">
+        <div class="content">
+            <div class="col-12 nhom-tim-hang">
+                    <div class="form-item-row style-form">
+                        <span class="section-title">LOẠI PHÒNG</span>
+                        <select id="loai-phong-input" class="input-form" onchange="changeLoaiPhong()">
+                            {% for l in loai_phong %}
+                            <option value="{{l.ma_loai_phong}}" data-suc-chua = "{{ l.suc_chua }}">
+                                     {{l.ten_loai_phong}} ( Tối đa : {{l.suc_chua}} người)
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-item-row style-form">
+                        <span class="section-title">SỐ LƯỢNG</span>
+                        <input type="number" id="so-nguoi-input" placeholder="Số người" min="1"
+                               value="1" class="input-form"
+                               oninput="changeSoLuong()">
+                    </div>
+                <div class="form-item-row style-form">
+                        <span class="section-title">THỜI LƯỢNG</span>
+                        <input type="number" id="thoi-luong-input"
+                               value="1" min="1" max="23"
+                               class="input-form" oninput="tinhGioKetThuc()" >
+                </div>
+            </div>
+            <div class="col-12" id="phong-grid">
+                <div class="flex form-item-row" id="tieu-de-dsp">
+                    <h3 class="section-title-ngay">DANH SÁCH PHÒNG</h3>
+                    <div class="room-count">
+                        <span id="so-phong-trong" class="btn">0 phòng trống</span>
+                        <button class="btn find" onclick="timPhong()">Tìm phòng</button>
+                    </div>
+                </div>
+                <div class="phong-grid" id="phong-grid-id">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="right">
+        <div class="col-12 ">
+            <div class="example find">
+              <input type="text" name="sdt" placeholder="Nhập số điện thoại" id="sdt-input"  class="form-item-row style-form" maxlength="10" inputmode="numeric" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+              <button type="button" id="tim_so" class="btn form-item-row style-form" onclick="TimSo()"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+        <div class="info-list col-12">
+            <h3 class="section-title-info">Thông tin đặt phòng</h3>
+            <table class="thong-tin-dat" id="container">
+                <tr>
+                    <th>Tên khách hàng:</th>
+                    <td> <input type="text" name="ten-khach" id="ten-khach" value=""></td>
+                </tr>
+                <tr>
+                    <th>Số điện thoại:</th>
+                    <td id="sdt-text"></td>
+                </tr>
+                <tr>
+                    <th>Phòng đã đặt:</th>
+                    <td id="phong-da-chon"></td>
+                </tr>
+                <tr>
+                    <th>Loại phòng:</th>
+                    <td id="loai-tt"></td>
+                </tr>
+                <tr>
+                    <th>Số lượng:</th>
+                    <td id="so-luong">{{so_luong}} người</td>
+                </tr>
+                <tr>
+                    <th>Thời lượng dự kiến:</th>
+                    <td id="thoi-luong">1 giờ</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="info-list col-12">
+            <div class="nhom-tim-hang">
+<!--                    <button class="btn form-item-row cancel-btn" onclick="huyDatPhong()">Hủy</button>-->
+                    <input type="hidden" class="form-item-row" id="mess" value = "{{ mess or '' }}">
+                    <button type="submit" class="btn form-item-row" onclick="xacNhanDatPhong()">Xác nhận</button>
+                    <input type="hidden" id="ma-phong-input" name="ma-phong" class="form-item-row"  required>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

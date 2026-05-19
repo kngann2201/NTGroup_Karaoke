@@ -1,0 +1,112 @@
+<script src="{{url_for('static', filename='employee/js/tracuudp.js')}}"></script>
+<link href="{{url_for('static', filename='customer/css/trangchu.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='employee/css/thanhtoan.css')}}" rel="stylesheet">
+
+{%extends 'layout/base.html'%}
+
+{%block title%}Thanh toán hoá dơn{%endblock%}
+
+{%block sidebar%}
+{%include 'employee/sidebar.html'%}
+{%endblock%}
+
+{%block content%}
+<div class="content-wrapper g-0 violet">
+    <div class="row justify-content-center mt-5 mb-5" style="width: 100% !important;">
+        <div class="col-md-10 col-12">
+            <h4 class="text-center">TỔNG HÓA ĐƠN</h4>
+                <table class="table">
+                <tr>
+                    <th>Họ tên khách</th>
+                    <th>Tiền phòng</th>
+                    <th>Số giờ</th>
+                    <th>Tiền dịch vụ</th>
+                    <th>VAT (10%)</th>
+                    <th>Tổng thanh toán</th>
+
+                </tr>
+                <tr>
+                    <td>{{phieu.ten_khach}}</td>
+                    <td>{{"{:,.0f}".format(phieu.tien_tam_tinh)}}</td>
+                    <td>{{phieu.thoi_luong_hat}}</td>
+                    <td>{{"{:,.0f}".format(tien_dich_vu)}} đồng</td>
+                    {%if phieu.dat_truoc == True%}
+                    <td>{{"{:,.0f}".format(tien_dich_vu*0.1)}} đồng</td>
+                    {%else%}
+                    <td>
+                        {%if phieu.dat_truoc == False or phieu.tien_thua_phong != 0 %}
+                            {{"{:,.0f}".format((tien_dich_vu+phieu.tien_tam_tinh)*0.1)}} đồng
+                        {%endif%}
+                    </td>
+                    {%endif%}
+                    <td>{{ "{:,.0f}".format(((phieu.tien_tam_tinh + tien_dich_vu) * 1.1)) }} đồng</td>
+                </tr>
+            </table>
+            {%if hoa_don and hoa_don.da_thanh_toan == False%}
+                <table class="table thanh-toan-bang">
+                    <tr>
+                        <th>Phiếu Đặt Phòng</th>
+                        <td>{{phieu.ma_phieu_dp}} </td>
+                    </tr>
+                    <tr>
+                        <th>Loại đặt phòng</th>
+                        <td> {%if phieu.dat_truoc == True%} Đặt trước {%else%} Đặt tại quầy {%endif%}</td>
+                    </tr>
+                     <tr>
+                        <th>Loại khách hàng</th>
+                        {%if phieu.so_lan_den >= 9%}
+                            <td id="than_thiet">Thân thiết - Giảm 5% Tổng hoá đơn</td>
+                        {%else%}
+                            <td id="khong_than_thiet"> Thường </td>
+                        {%endif%}
+                    </tr>
+                    {%if phieu.dat_truoc == True and phieu.tien_thua_phong != 0 %}
+                     <tr>
+                        <th>Tiền thừa từ cọc</th>
+                        <td>{{ "{:,.0f}".format(phieu.tien_thua_phong) }} đồng </td>
+                    </tr>
+                    {%endif%}
+                    {%if phieu.tien_tra_khach == 0%}
+                        <tr>
+                            <th>Tiền khách cần trả</th>
+                            <td id="tien_tra">
+                                    {{"{:,.0f}".format(phieu.tien_can)}} đồng
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Tiền khách đưa</th>
+                            <td> <input type="text" id="tien-khach-dua"  class="form-item-row style-form"  inputmode="numeric" value="0" oninput="this.value = this.value.replace(/[^0-9]/g, '') " onchange="tinh_tien_thua()"/></td>
+    <!--                        <td> <input type="number" name="tien-khach-dua" id="tien-khach-dua" value="0" onchange="tinh_tien_thua()"></td>-->
+                        </tr>
+                        <tr>
+                            <th>Tiền thừa</th>
+                            <td id="tien-thua"> </td>
+                        </tr>
+                    {%else%}
+                    <tr>
+                        <th>Trả khách</th>
+                            <td> {{phieu.tien_tra_khach }}</td>
+                        </tr>
+                    {%endif%}
+                    <tr>
+                            <th>chuyển khoản</th>
+                            <td> <input type="checkbox" id="chuyen-khoan"> </td>
+                        </tr>
+                </table>
+                <input type="hidden" id="tien-tong" value="{{(phieu.tien_tam_tinh + tien_dich_vu) * 1.1}}">
+                <input type="hidden" id="tien-tra-khach" value="{{phieu.tien_tra_khach}}">
+                <input type="hidden" id="ma-khach-hang" value="{{phieu.ma_khach_hang}}">
+                <input type="hidden" id="tien-thua-input" value="">
+                <input type="hidden" id="tien-can" value="{{phieu.tien_can}}">
+                <button class="p-2 btn-sm text-light btn-danger" onclick="xac_nhan_ttt({{phieu.ma_phieu_dp}})"> Xác nhận thanh toán</button>
+<!--                <a href="/generate_invoice?ma_phieu={{phieu.ma_phieu_dp}}" class="p-2 btn-sm text-light btn-danger">Xuất hóa đơn</a>-->
+            <form id="chuyen" action="/nhan-vien/tra-cuu-dp" method="get">
+                    <input type="hidden">
+                </form>
+<!--                <form action="/generate_invoice">-->
+<!--                </form>-->
+            {%endif%}
+        </div>
+    </div>
+</div>
+{%endblock%}

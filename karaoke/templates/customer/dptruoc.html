@@ -1,0 +1,186 @@
+<link href="{{ url_for('static', filename='customer/css/dptruoc.css') }}" rel="stylesheet">
+<script src="{{ url_for('static', filename='customer/js/dptruoc.js') }}"></script>
+{% extends 'layout/base.html' %}
+{% block title %}Đặt Phòng Trước{% endblock %}
+
+{%block sidebar%}
+{%include 'customer/sidebar.html'%}
+{%endblock%}
+
+{% block content %}
+{% if 'dat_phong_data' in session and session['dat_phong_data']%}
+<div class="row violet flex dat-phong-container m-0">
+    <div class="left">
+        <div class="content row">
+            <div class="nhom-tim-hang dac-biec">
+                <div class="form-item-row">
+                    <div class="col-12">
+                        <h3 class="huong-dan">Hướng dẫn đặt phòng</h3>
+                        <ol class="group-huong-dan">
+                            <li>Chọn ngày</li>
+                            <li>Chọn các yêu cầu</li>
+                            <li>Bấm tìm phòng</li>
+                            <li>Chọn phòng từ danh sách</li>
+                            <li>Kiểm tra thông tin</li>
+                            <li>Xác nhận đặt phòng</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="form-item-row">
+                    <div class="col-12">
+                        <div class="flex form-item-row">
+                            <h3 class="section-title-ngay">CHỌN NGÀY</h3>
+                        </div>
+                        <div class="lich-widget">
+                            <div class="lich-header flex">
+                                <p id="lich" class="lich-display"></p>
+                                <div class="nav-arrows flex">
+                                    <span id="prev-month" class="nav-arrow prev-month" onclick="changelichMonth(-1)">&lt;</span>
+                                    <span id="next-month" class="nav-arrow next-month"
+                                          onclick="changelichMonth(1)">&gt;</span>
+                                </div>
+                            </div>
+                            <div class="lich-grid">
+                                <div class="day-header">CN</div>
+                                <div class="day-header">T2</div>
+                                <div class="day-header">T3</div>
+                                <div class="day-header">T4</div>
+                                <div class="day-header">T5</div>
+                                <div class="day-header">T6</div>
+                                <div class="day-header">T7</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="ngay-dat-input" value="{{session['dat_phong_data']['ngay_dat_c']}}">
+                        <input type="hidden" id="thu-dat-input" value="false">
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="nhom-tim-hang">
+                    <div class="form-item-row style-form">
+                        <span class="section-title">LOẠI PHÒNG</span>
+                        <select id="loai-phong-input" class="input-form" onchange="changeLoaiPhong()">
+                            {% for l in loai_phong %}
+                            <option value="{{l.ma_loai_phong}}" data-suc-chua = "{{ l.suc_chua }}"
+                                    {% if l.ma_loai_phong|string == session['dat_phong_data']['ma_loai_phong_c'] %} selected {% endif %}>
+                            {{l.ten_loai_phong}} ( Tối đa : {{l.suc_chua}} người)
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-item-row style-form">
+                        <span class="section-title">SỐ LƯỢNG</span>
+                        <input type="number" id="so-nguoi-input" placeholder="Số người" min="1"
+                               value="{{ [session['dat_phong_data']['so_nguoi']] or 1 }}" class="input-form"
+                               oninput="changeSoLuong()">
+                    </div>
+                </div>
+                <div class="nhom-tim-hang">
+                    <div class="form-item-row style-form">
+                        <span class="section-title">GIỜ BẮT ĐẦU</span>
+                        <input type="time" id="gio-bat-dau-input" value="{{ session['dat_phong_data']['gio_bat_dau'] }}"
+                               class="input-form" onchange="tinhGioKetThuc()" oninput="testGBD()">
+                    </div>
+                    <div class="form-item-row style-form">
+                        <span class="section-title">THỜI LƯỢNG</span>
+                        <input type="number" id="thoi-luong-input"
+                               value="{{ session['dat_phong_data']['thoi_luong'] or 1 }}" min="1" max="24"
+                               class="input-form" oninput="tinhGioKetThuc()">
+                    </div>
+                    <input type="hidden" id="gio-ket-thuc-input" value="{{session['dat_phong_data']['gio_ket_thuc'] }}">
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="nhom-tim-hang khung-time">
+                    <div class="gia-phongs form-item-row" data-start="0" data-end="6">
+                        <h3 class="section-title-ngay">00:00 - 06:00</h3>
+                        <span class="btn">0 đ</span>
+                    </div>
+                    <div class="gia-phongs form-item-row" data-start="6" data-end="18">
+                        <h3 class="section-title-ngay">06:00 - 18:00</h3>
+                        <span class="btn">0 đ</span>
+                    </div>
+                    <div class="gia-phongs form-item-row" data-start="18" data-end="0">
+                        <h3 class="section-title-ngay">18:00 - 24:00</h3>
+                        <span class="btn">0 đ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12" id="phong-grid">
+                <div class="flex form-item-row" id="tieu-de-dsp">
+                    <h3 class="section-title-ngay">DANH SÁCH PHÒNG</h3>
+                    <div class="room-count">
+                        <span id="so-phong-trong" class="btn">0 phòng trống</span>
+                        <button class="btn find" onclick="timPhong()">Tìm phòng</button>
+                    </div>
+                </div>
+                <div class="phong-grid" id="phong-grid-id">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="right">
+        <div class="info-list col-12">
+            <h3 class="section-title-info">Thông tin đặt phòng</h3>
+            <table class="thong-tin-dat" id="container">
+                <tr>
+                    <th>Tên khách hàng:</th>
+                    <td id="ten-kh">{{ current_user.ten_nguoi_dung }}</td>
+                </tr>
+                <tr>
+                    <th>Số điện thoại:</th>
+                    <td id="sdt">{{ current_user.sdt }}</td>
+                </tr>
+                <tr>
+                    <th>Phòng đã đặt:</th>
+                    <td id="phong-da-chon"></td>
+                </tr>
+                <tr>
+                    <th>Ngày đặt:</th>
+                    <td id="ngay-dat">{{session['dat_phong_data']['ngay_dat_c']}}</td>
+                </tr>
+                <tr>
+                    <th>Loại phòng:</th>
+                    <td id="loai-tt"></td>
+                </tr>
+                <tr>
+                    <th>Số lượng:</th>
+                    <td id="so-luong">{{so_luong}} người</td>
+                </tr>
+                <tr>
+                    <th>Khung giờ:</th>
+                    <td id="khung-gio">{{session['dat_phong_data']['gio_bat_dau']}} -
+                        {{session['dat_phong_data']['gio_ket_thuc']}}
+                    </td>
+                </tr>
+                <tr>
+                    <th>Thời lượng dự kiến:</th>
+                    <td id="thoi-luong">{{session['dat_phong_data']['thoi_luong']}} giờ</td>
+                </tr>
+            </table>
+        </div>
+        <div class="info-list col-12">
+            <div class="">
+                <span class="section-title-info">Tổng tiền tạm tính :</span>
+                <span id="tam-tinh" class="section-title-info">{{"{:,.0f}".format(session['dat_phong_data']['tam_tinh'])}}đ</span>
+                <input type="hidden" id="tam-tinh-input" value="{{session['dat_phong_data']['tam_tinh']}}">
+                <p>Tiền tạm tính đã bao gồm vat (10%)</p>
+            </div>
+            <div class="nhom-tim-hang">
+                <form action="/dpt/xac-nhan" method="post" class="form-item-row">
+                    <button class="btn form-item-row cancel-btn" onclick="huyDatPhong()">Hủy</button>
+                    <input type="hidden" class="form-item-row" id="mess" value = "{{ mess or '' }}">
+                </form>
+<!--                <button class="btn form-item-row" onclick="xacNhanDatPhong()">Xác nhận</button>-->
+                <form id="datPhongForm" action="/dpt/xac-nhan" method="post" class="form-item-row">
+                    <button type="submit" class="btn form-item-row" onclick="xacNhanDatPhong()">Xác nhận</button>
+                    <input type="hidden" id="ma-phong-input" name="ma-phong" class="form-item-row"  required>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{%else%}
+<div class="alert alert-info">Loi ky thuat</div>
+{%endif%}
+{% endblock %}

@@ -1,0 +1,59 @@
+.content-wrapper {
+    width: 100%;
+    height: 100vh;
+    overflow-y: scroll !important;
+}
+.content-wrapper::-webkit-scrollbar {
+    display: none;
+}
+.container-fluid.content {
+    padding: 1rem;
+}
+.room {
+    margin-left: 1 !important;
+    height: auto !important;
+}
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 193, 7, 0.2) !important;
+}
+
+
+.table {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+}
+.table tr th {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem 0 !important;
+}
+.table tr td {
+    font-size: 14px;
+    padding: 1rem 0.75rem;
+}
+.table-hover tbody tr:hover {
+    background-color: #fbfbff;
+}
+.btn-danger {
+    padding: 0.05rem 1rem !important;
+    font-size: 14px !important;
+}
+.text-purple {
+    color: #5a2ca0;
+}
+.status-badge {
+    background-color: #f0f4ff;
+    color: #444;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
